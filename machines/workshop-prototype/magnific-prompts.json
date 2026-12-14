@@ -1,0 +1,9 @@
+{
+  "theme": "{YOUR_THEME} — replace before generating",
+  "note": "Clone this file when the user supplies a theme; fill {YOUR_THEME} and run Magnific per docs/magnific-art-pipeline.md",
+  "assets": {
+    "main.png": "Top-down orthographic lower playfield board, {YOUR_THEME}, painted surface only, empty of toys, lights OFF, no text",
+    "upper.png": "Top-down orthographic upper mini playfield deck, {YOUR_THEME}, lights OFF, no text",
+    "backglass.png": "Pinball backglass front view vertical, {YOUR_THEME}, empty title area, lights OFF, no text"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "machines": [
+    {
+      "id": "christmas-night",
+      "title": "Christmas Night",
+      "description": "Holiday workshop table using your Magnific Christmas art pack.",
+      "thumb": "/machines/christmas-night/assets/backglass.png"
+    },
+    {
+      "id": "workshop-prototype",
+      "title": "Workshop Prototype (Stern-style)",
+      "description": "Multi-level layout inspired by modern Stern machines — placeholder art, full mechanics template for new themes.",
+      "thumb": null
+    }
+  ]
+}

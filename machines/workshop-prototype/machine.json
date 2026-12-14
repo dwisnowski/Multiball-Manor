@@ -1,0 +1,106 @@
+{
+  "id": "workshop-prototype",
+  "title": "Workshop Prototype",
+  "theme": "Stern-style template (add your theme art)",
+  "version": 1,
+  "layout": { "aspect": 0.666 },
+  "art": null,
+  "layers": [
+    {
+      "id": "main",
+      "z": 0,
+      "flippers": [
+        { "id": "fl-l", "side": "left", "pivot": [0.33, 0.9], "length": 0.15, "angleRest": -0.55 },
+        { "id": "fl-r", "side": "right", "pivot": [0.63, 0.9], "length": 0.15, "angleRest": 0.55 }
+      ],
+      "elements": [
+        {
+          "type": "wall",
+          "id": "bounds",
+          "polyline": [[0.05, 0.03], [0.84, 0.03], [0.84, 0.97], [0.05, 0.97]]
+        },
+        {
+          "type": "wall",
+          "id": "lane",
+          "polyline": [[0.84, 0.03], [0.95, 0.03], [0.95, 0.97], [0.84, 0.97]]
+        },
+        { "type": "bumper", "id": "b1", "pos": [0.5, 0.3], "radius": 0.042, "score": 100 },
+        { "type": "bumper", "id": "b2", "pos": [0.36, 0.42], "radius": 0.036, "score": 50 },
+        { "type": "bumper", "id": "b3", "pos": [0.64, 0.42], "radius": 0.036, "score": 50 },
+        { "type": "slingshot", "id": "sl-l", "pos": [0.26, 0.8], "angle": 0.7, "size": [0.09, 0.028], "score": 10 },
+        { "type": "slingshot", "id": "sl-r", "pos": [0.7, 0.8], "angle": -0.7, "size": [0.09, 0.028], "score": 10 },
+        {
+          "type": "orbit",
+          "id": "left-loop",
+          "center": [0.15, 0.35],
+          "radius": 0.12,
+          "startAngle": -1.2,
+          "endAngle": 1.4,
+          "score": 300
+        },
+        {
+          "type": "ramp",
+          "id": "left-ramp-up",
+          "from": [0.25, 0.7],
+          "to": [0.35, 0.22],
+          "width": 0.055,
+          "score": 250
+        },
+        {
+          "type": "ramp",
+          "id": "right-ramp",
+          "from": [0.72, 0.65],
+          "to": [0.55, 0.2],
+          "width": 0.05,
+          "score": 250
+        },
+        {
+          "type": "wireform",
+          "id": "helix-return",
+          "points": [[0.75, 0.18], [0.88, 0.3], [0.9, 0.55], [0.85, 0.85]],
+          "radius": 0.014
+        },
+        { "type": "spinner", "id": "sp1", "pos": [0.5, 0.52], "length": 0.06, "scorePerSpin": 50 },
+        { "type": "kicker", "id": "vuk", "pos": [0.1, 0.58], "impulse": 0.04 },
+        { "type": "magnet", "id": "lock", "pos": [0.78, 0.45], "radius": 0.04, "holdMs": 1200 }
+      ]
+    },
+    {
+      "id": "upper",
+      "z": 1,
+      "flippers": [
+        { "id": "fl-ul", "side": "left", "pivot": [0.38, 0.5], "length": 0.11, "angleRest": -0.48 },
+        { "id": "fl-ur", "side": "right", "pivot": [0.62, 0.5], "length": 0.11, "angleRest": 0.48 }
+      ],
+      "elements": [
+        {
+          "type": "wall",
+          "id": "mini-bounds",
+          "polyline": [[0.22, 0.1], [0.78, 0.1], [0.78, 0.58], [0.22, 0.58]]
+        },
+        { "type": "bumper", "id": "ub1", "pos": [0.5, 0.22], "radius": 0.032, "score": 120 },
+        {
+          "type": "ramp",
+          "id": "mini-exit",
+          "from": [0.5, 0.52],
+          "to": [0.5, 0.72],
+          "width": 0.045
+        }
+      ]
+    }
+  ],
+  "transfers": [
+    {
+      "fromLayer": "main",
+      "toLayer": "upper",
+      "trigger": { "type": "rampEnd", "elementId": "left-ramp-up" },
+      "spawn": [0.5, 0.4]
+    },
+    {
+      "fromLayer": "upper",
+      "toLayer": "main",
+      "trigger": { "type": "rampEnd", "elementId": "mini-exit" },
+      "spawn": [0.4, 0.72]
+    }
+  ]
+}

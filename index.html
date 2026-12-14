@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:site_name" content="Wild Idea Zone" />
+    <title>Multiball Manor</title>
+    <link rel="icon" href="/wild-idea-zone.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/assets/index-Dq8VFuxc.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CNVAuKvc.css">
+  </head>
+  <body>
+    <section id="view-collection" class="view">
+      <header class="collection-header">
+        <div class="title-row">
+          <a class="wiz-home" href="https://www.wildideazone.com/" title="Wild Idea Zone: more projects">
+            <img src="/wild-idea-zone.svg" alt="Wild Idea Zone" width="28" height="28" />
+          </a>
+          <h1>Multiball Manor</h1>
+        </div>
+        <p>Build and play pinball machines in your browser. Art from Magnific. HID gamepads for flippers and rumble.</p>
+      </header>
+      <div id="machine-grid" class="machine-grid"></div>
+      <footer class="wiz-footer">
+        A <a href="https://www.wildideazone.com/">Wild Idea Zone</a> project ·
+        <a href="https://www.wildideazone.com/projects/multiball-manor">About this build</a> ·
+        <a href="https://www.wildideazone.com/projects">More projects</a>
+      </footer>
+    </section>
+
+    <section id="view-play" class="view" hidden>
+      <div class="play-layout">
+        <div class="machine">
+          <header class="play-meta">
+            <button type="button" id="btn-back" class="ghost">← Collection</button>
+            <div class="title-row compact">
+              <a class="wiz-home" href="https://www.wildideazone.com/" title="Wild Idea Zone">
+                <img src="/wild-idea-zone.svg" alt="" width="24" height="24" />
+              </a>
+              <div>
+                <h2 id="play-title"></h2>
+                <p id="play-theme"></p>
+              </div>
+            </div>
+            <button type="button" id="btn-reset" class="ghost">Reset</button>
+          </header>
+          <div class="backglass-wrap">
+            <img id="backglass-img" alt="" />
+            <div class="hud">
+              <div class="score-block">
+                <span class="label">Score</span>
+                <span id="score">0</span>
+              </div>
+              <div class="score-block">
+                <span class="label">Balls</span>
+                <span id="balls">3</span>
+              </div>
+              <div class="score-block">
+                <span class="label">Level</span>
+                <span id="play-layer">main</span>
+              </div>
+            </div>
+          </div>
+          <div id="cabinet" class="cabinet">
+            <canvas id="playfield"></canvas>
+          </div>
+        </div>
+        <aside class="panel">
+          <h3>Controls</h3>
+          <p class="hint">
+            Keyboard or HID gamepad: flippers, launch, nudge. Mappings are saved in this browser.
+          </p>
+          <p class="hint"><kbd>A</kbd>/<kbd>D</kbd> flippers · <kbd>Space</kbd> launch · <kbd>Shift</kbd> nudge</p>
+        </aside>
+      </div>
+      <footer class="wiz-footer">
+        A <a href="https://www.wildideazone.com/">Wild Idea Zone</a> project ·
+        <a href="https://www.wildideazone.com/projects/multiball-manor">About this build</a>
+      </footer>
+    </section>
+
+  </body>
+</html>

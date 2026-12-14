@@ -1,0 +1,12 @@
+{
+  "theme": "Christmas North Pole workshop pinball",
+  "assets": {
+    "main.png": "Top-down flat orthographic game asset: lower playfield board of a Christmas pinball machine, lights OFF. Snowy village painted surface, pine garland borders, candy cane lane guides, gift box illustrations, deep red and forest green palette. No ramps or balls, no text, game-ready texture.",
+    "upper.png": "Top-down flat orthographic game asset: raised upper-level playfield deck of a Christmas pinball machine, lights OFF. Frosted rooftops, snow, pine branches, candy stripes, workshop theme, dark neutral surround, no text.",
+    "backglass.png": "Pinball backglass artwork, Christmas theme: Santa workshop and sleigh over snowy rooftops, northern lights, lights OFF, vertical, empty banner space, no text.",
+    "bumpers.png": "Game sprite sheet: four Christmas pinball pop bumpers as glass ornament baubles, lights OFF, top-down, neutral gray background, no text.",
+    "flippers.png": "Game sprite sheet: slingshots and candy-cane flippers, Christmas theme, top-down, gray background, no text.",
+    "rails.png": "Top-down orthographic sheet: pinball metal rails and wire guides, candy cane metal, Christmas theme, gray background, no text.",
+    "ramps.png": "Top-down orthographic sheet: two pinball ramps curved and straight, candy cane and holly trim, Christmas theme, gray background, no text."
+  }
+}
