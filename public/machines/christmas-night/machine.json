@@ -1,0 +1,101 @@
+{
+  "id": "christmas-night",
+  "title": "Christmas Night",
+  "theme": "Holiday workshop",
+  "version": 1,
+  "layout": { "aspect": 0.666 },
+  "art": {
+    "backglass": "assets/backglass.png",
+    "layers": {
+      "main": "assets/playfield-lower.png",
+      "upper": "assets/playfield-upper.png"
+    },
+    "sprites": {
+      "bumpers": "assets/sprites-bumpers.png"
+    }
+  },
+  "magnific": "magnific-prompts.json",
+  "layers": [
+    {
+      "id": "main",
+      "z": 0,
+      "flippers": [
+        { "id": "fl-l", "side": "left", "pivot": [0.34, 0.9], "length": 0.15, "angleRest": -0.55 },
+        { "id": "fl-r", "side": "right", "pivot": [0.62, 0.9], "length": 0.15, "angleRest": 0.55 }
+      ],
+      "elements": [
+        {
+          "type": "wall",
+          "id": "playfield-bounds",
+          "polyline": [[0.04, 0.02], [0.86, 0.02], [0.86, 0.98], [0.04, 0.98]]
+        },
+        {
+          "type": "wall",
+          "id": "plunger-lane",
+          "polyline": [[0.86, 0.02], [0.96, 0.02], [0.96, 0.98], [0.86, 0.98]]
+        },
+        { "type": "bumper", "id": "b1", "pos": [0.5, 0.28], "radius": 0.045, "score": 100 },
+        { "type": "bumper", "id": "b2", "pos": [0.35, 0.38], "radius": 0.038, "score": 50 },
+        { "type": "bumper", "id": "b3", "pos": [0.65, 0.38], "radius": 0.038, "score": 50 },
+        { "type": "slingshot", "id": "sl-l", "pos": [0.28, 0.82], "angle": 0.65, "size": [0.08, 0.03], "score": 10 },
+        { "type": "slingshot", "id": "sl-r", "pos": [0.68, 0.82], "angle": -0.65, "size": [0.08, 0.03], "score": 10 },
+        {
+          "type": "ramp",
+          "id": "ramp-upper",
+          "from": [0.22, 0.55],
+          "to": [0.45, 0.18],
+          "width": 0.06,
+          "score": 200
+        },
+        {
+          "type": "wireform",
+          "id": "return-right",
+          "points": [[0.78, 0.2], [0.9, 0.35], [0.88, 0.7], [0.82, 0.88]],
+          "radius": 0.012
+        },
+        { "type": "rollover", "id": "lane-c", "segment": [[0.5, 0.92], [0.54, 0.92]], "score": 500 },
+        { "type": "kicker", "id": "scoop", "pos": [0.12, 0.62], "impulse": 0.035 }
+      ]
+    },
+    {
+      "id": "upper",
+      "z": 1,
+      "flippers": [
+        { "id": "fl-ul", "side": "left", "pivot": [0.4, 0.55], "length": 0.1, "angleRest": -0.5 },
+        { "id": "fl-ur", "side": "right", "pivot": [0.6, 0.55], "length": 0.1, "angleRest": 0.5 }
+      ],
+      "elements": [
+        {
+          "type": "wall",
+          "id": "upper-bounds",
+          "polyline": [[0.2, 0.08], [0.8, 0.08], [0.8, 0.62], [0.2, 0.62]]
+        },
+        { "type": "bumper", "id": "ub1", "pos": [0.5, 0.25], "radius": 0.035, "score": 150 },
+        { "type": "bumper", "id": "ub2", "pos": [0.38, 0.35], "radius": 0.03, "score": 75 },
+        { "type": "bumper", "id": "ub3", "pos": [0.62, 0.35], "radius": 0.03, "score": 75 },
+        {
+          "type": "ramp",
+          "id": "ramp-exit",
+          "from": [0.5, 0.58],
+          "to": [0.5, 0.78],
+          "width": 0.05,
+          "score": 0
+        }
+      ]
+    }
+  ],
+  "transfers": [
+    {
+      "fromLayer": "main",
+      "toLayer": "upper",
+      "trigger": { "type": "rampEnd", "elementId": "ramp-upper" },
+      "spawn": [0.5, 0.45]
+    },
+    {
+      "fromLayer": "upper",
+      "toLayer": "main",
+      "trigger": { "type": "rampEnd", "elementId": "ramp-exit" },
+      "spawn": [0.5, 0.75]
+    }
+  ]
+}
